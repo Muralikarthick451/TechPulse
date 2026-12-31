@@ -1,6 +1,6 @@
 import Foundation
 
-protocol NewsServiceProtocol {
+protocol NewsServiceProtocol: Sendable {
     func fetchTopHeadlines() async throws -> [Article]
 }
 
@@ -10,7 +10,7 @@ enum NetworkError: Error {
     case decodingError
 }
 
-class NewsService: NewsServiceProtocol {
+actor NewsService: NewsServiceProtocol {
     private let apiKey = "YOUR_API_KEY_HERE" // Ideally injected or stored securely
     private let baseURL = "https://newsapi.org/v2"
     
