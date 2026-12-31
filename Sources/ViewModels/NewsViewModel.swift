@@ -2,6 +2,7 @@ import Foundation
 import Observation
 
 @Observable
+@MainActor
 class NewsViewModel {
     private(set) var articles: [Article] = []
     private(set) var isLoading = false
@@ -13,7 +14,6 @@ class NewsViewModel {
         self.newsService = newsService
     }
     
-    @MainActor
     func loadHeadlines() async {
         isLoading = true
         errorMessage = nil
